@@ -1,0 +1,14 @@
+# Never commit keys / mnemonics / secrets
+testnet-key.json
+*key*.json
+*.pem
+*.key
+node_modules/
+.DS_Store
+
+
+
+
+
+
+
