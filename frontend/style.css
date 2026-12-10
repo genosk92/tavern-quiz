@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #1d160b; color: #f5ead6; }
+header { text-align: center; padding: 2rem 1rem 1rem; }
+header h1 { margin: 0; font-size: 2.2rem; }
+.tagline { opacity: .85; }
+main { max-width: 640px; margin: 0 auto; padding: 0 1rem 2rem; }
+.card { background: #2c2214; border: 1px solid #6b5322; border-radius: 12px; padding: 1.2rem; margin-bottom: 1rem; }
+.card h2 { margin-top: 0; }
+.choices { display: grid; gap: .6rem; margin-top: 1rem; }
+.choice { background: #3d2f1a; border: 1px solid #8a6d3b; color: #f5ead6; border-radius: 8px; padding: .8rem 1rem; text-align: left; font-size: 1rem; cursor: pointer; }
+.choice:hover { background: #4d3d22; }
+.choice.selected { border-color: #ffd76a; background: #54401c; }
+.hint { opacity: .75; font-size: .9rem; }
+.error { color: #ff9d9d; }
+pre { background: #171106; padding: .8rem; border-radius: 8px; overflow-x: auto; font-size: .8rem; white-space: pre-wrap; word-break: break-all; }
+a { color: #ffd76a; }
+footer { text-align: center; opacity: .6; font-size: .85rem; padding: 1rem; }
+button.primary { background: #ffd76a; color: #1d160b; border: none; border-radius: 8px; padding: .7rem 1.2rem; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: .6rem; }
+button.primary:disabled { opacity: .4; cursor: not-allowed; }
+button.secondary { background: transparent; color: #ffd76a; border: 1px solid #8a6d3b; border-radius: 8px; padding: .7rem 1.2rem; font-size: 1rem; cursor: pointer; margin-top: .6rem; margin-left: .5rem; }
+.qlist { padding-left: 1.2rem; }
+.qlist li { margin-bottom: .4rem; }
+button.qlink { background: none; border: none; color: #f5ead6; font-size: .95rem; text-align: left; cursor: pointer; padding: .2rem 0; }
+button.qlink:hover { color: #ffd76a; }
+button.qlink.active { color: #ffd76a; font-weight: 700; }
+.result { background: #171106; border: 1px solid #6b5322; border-radius: 8px; padding: .8rem; margin-top: .8rem; word-break: break-all; }
+.result a { display: block; margin-top: .4rem; font-size: .85rem; }

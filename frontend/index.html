@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tavern Quiz — Kuis Hewan Harian On-Chain</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🍺 Tavern Quiz</h1>
+  <p class="tagline">Kuis hewan harian on-chain di Gno.land — jawab, kumpulkan skor, naik ke leaderboard!</p>
+</header>
+
+<main>
+  <section id="wallet-card" class="card">
+    <h2>Wallet</h2>
+    <p id="wallet-status">Wallet belum terhubung. Jawaban dikirim dari wallet kamu sendiri lewat Adena (testnet Onyx, tanpa token).</p>
+    <p id="wallet-score" class="hint"></p>
+    <button id="btn-connect" class="primary">Hubungkan Wallet Adena</button>
+    <button id="btn-network" class="secondary" hidden>Pakai Onyx Testnet</button>
+  </section>
+
+  <section id="question-card" class="card">
+    <h2>Soal Hari Ini</h2>
+    <div id="question-loading">Memuat soal dari realm…</div>
+    <div id="question-content" hidden>
+      <p id="question-text"></p>
+      <div id="choices" class="choices"></div>
+      <p id="answer-hint" class="hint"></p>
+      <button id="btn-answer" class="primary" disabled>Jawab</button>
+      <div id="answer-result" class="result" hidden></div>
+    </div>
+    <div id="question-error" class="error" hidden></div>
+  </section>
+
+  <section id="all-questions-card" class="card">
+    <h2>Semua Soal (7)</h2>
+    <p class="hint">Klik satu soal untuk menjawabnya. Satu jawaban per alamat per soal; jawaban benar = +1 poin.</p>
+    <ol id="questions-list" class="qlist"></ol>
+  </section>
+
+  <section id="leaderboard-card" class="card">
+    <h2>Leaderboard</h2>
+    <ol id="leaderboard-list"></ol>
+    <p id="leaderboard-empty" class="hint">Belum ada skor. Jadilah yang pertama menjawab!</p>
+  </section>
+
+  <section id="howto-card" class="card">
+    <h2>Cara Main</h2>
+    <ol>
+      <li>Hubungkan wallet Adena (pastikan di network Onyx Testnet, chain <code>onyx-1</code>).</li>
+      <li>Pilih jawaban, lalu tekan <strong>Jawab</strong> dan setujui transaksi di wallet.</li>
+      <li>Satu jawaban per alamat per soal. Jawaban benar = +1 poin, tersimpan on-chain.</li>
+    </ol>
+    <p>Alternatif tanpa Adena — perintah <code>gnokey</code> (ganti <code>&lt;ID&gt;</code> dan <code>&lt;PILIHAN&gt;</code> — 0=A, 1=B, 2=C, 3=D):</p>
+    <pre id="gnokey-cmd">gnokey maketx call -pkgpath "gno.land/r/g130z4mqf9axl365rlsaupnrugxj7c5273zcp73u/tavernquiz" -func "Answer" -args "&lt;ID&gt;" -args "&lt;PILIHAN&gt;" -gas-fee 3000ugnot -gas-wanted 3000000 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 tavernquiz</pre>
+    <p>Halaman realm: <a id="realm-link" href="#" target="_blank" rel="noopener">buka di gnoweb</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>Tavern Quiz — entry Gnome Tavern Hackathon (Gno.land / DoraHacks). Realm coin-free: tanpa token, tanpa escrow.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
