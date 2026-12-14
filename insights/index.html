@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tavern Quiz Insights — analitik kuis on-chain</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🦉 Tavern Quiz Insights</h1>
+  <p class="tagline">Dashboard analitik kuis hewan on-chain (Gno.land, testnet Onyx) — data dibaca langsung dari realm, tanpa server.</p>
+  <p class="hint" id="status">Memuat data realm…</p>
+  <button class="secondary" id="btn-refresh" type="button">↻ Muat ulang data</button>
+</header>
+<main>
+  <section class="stats" id="stats" aria-label="Statistik realm"></section>
+
+  <section class="card">
+    <h2>🏆 Leaderboard on-chain</h2>
+    <div id="leaderboard"><p class="hint">Memuat…</p></div>
+  </section>
+
+  <section class="card">
+    <h2>💡 Insight lokal</h2>
+    <ul id="local-insights"><li class="hint">Memuat…</li></ul>
+    <p class="hint">Insight di atas dihitung deterministik dari data realm di browser ini. Lapisan AI (Fireworks Nexus Auto: ringkasan bahasa alami + usulan soal hewan baru untuk ditinjau manual) menyusul begitu akses Nexus aktif — panelnya sengaja belum menampilkan teks AI apa pun.</p>
+  </section>
+
+  <section class="card">
+    <h2>📚 Bank soal</h2>
+    <ol id="questions"><li class="hint">Memuat…</li></ol>
+    <p class="hint">Jawaban benar tidak ditampilkan di dashboard ini; verifikasi tetap on-chain oleh realm.</p>
+  </section>
+</main>
+<footer>
+  Realm: <a href="https://onyx.testnets.gno.land/r/g130z4mqf9axl365rlsaupnrugxj7c5273zcp73u/tavernquiz" target="_blank" rel="noopener">tavernquiz di gnoweb</a>
+  · Fireworks Ultra-fast Buildathon, track Indie
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
