@@ -24,7 +24,16 @@
   <section class="card">
     <h2>💡 Insight lokal</h2>
     <ul id="local-insights"><li class="hint">Memuat…</li></ul>
-    <p class="hint">Insight di atas dihitung deterministik dari data realm di browser ini. Lapisan AI (Fireworks Nexus Auto: ringkasan bahasa alami + usulan soal hewan baru untuk ditinjau manual) menyusul begitu akses Nexus aktif — panelnya sengaja belum menampilkan teks AI apa pun.</p>
+    <p class="hint">Insight di atas dihitung deterministik dari data realm di browser ini.</p>
+  </section>
+
+  <section class="card">
+    <h2>🤖 Insight AI (Fireworks Nexus Auto)</h2>
+    <p>
+      <button id="btn-ai-insight" type="button">Ringkas dengan AI</button>
+      <button id="btn-ai-question" type="button">Usulkan soal hewan baru</button>
+    </p>
+    <div id="ai-output"><p class="hint">Butuh server lokal <code>ai-server.mjs</code> dengan akses Nexus aktif; API key hanya di environment server, tidak di browser. Usulan soal ditinjau manual sebelum masuk on-chain.</p></div>
   </section>
 
   <section class="card">

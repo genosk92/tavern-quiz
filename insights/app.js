@@ -5,9 +5,10 @@
 // wallet, tidak ada transaksi, tidak ada kredensial di file ini.
 // Field Correct pada struct Question sengaja TIDAK dibaca/ditampilkan.
 //
-// Lapisan AI Fireworks (Nexus Auto) belum terhubung: panel insight saat ini
-// murni perhitungan deterministik lokal. Integrasi AI menyusul setelah akses
-// Nexus aktif, dengan API key hanya di server-side/local env.
+// Lapisan AI Fireworks (Nexus Auto) lewat proxy lokal ai-server.mjs:
+// browser hanya mengirim data realm ke /api/ai; API key hanya di
+// environment server lokal. Tanpa server/key, panel menampilkan pesan
+// fallback dan insight deterministik lokal tetap jalan.
 
 const CONFIG = {
   RPC_BASE: "https://rpc.onyx.testnets.gno.land:443",
@@ -161,11 +162,37 @@ function renderQuestions(d) {
   </li>`).join("") || `<li class="hint">Bank soal kosong.</li>`;
 }
 
+let lastData = null;
+
+async function askAI(kind) {
+  const out = $("ai-output");
+  if (!lastData) {
+    out.innerHTML = `<p class="hint">Data realm belum termuat — muat ulang dulu.</p>`;
+    return;
+  }
+  out.innerHTML = `<p class="hint">Meminta ke model…</p>`;
+  try {
+    const res = await fetch("/api/ai", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ kind, data: lastData }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
+    out.innerHTML = `<p>${esc(body.text)}</p>
+      <p class="hint">Model: ${esc(body.model)}${kind === "question" ? " · usulan, tinjau manual sebelum AddQuestion" : ""}</p>`;
+  } catch (err) {
+    out.innerHTML = `<p class="error">AI belum bisa dipakai: ${esc(err.message)}</p>
+      <p class="hint">Jalankan <code>node ai-server.mjs</code> dengan FIREWORKS_API_KEY + FIREWORKS_MODEL dari akses Nexus, lalu buka dashboard dari server itu.</p>`;
+  }
+}
+
 async function refresh() {
   $("status").textContent = "Memuat data realm…";
   $("status").className = "hint";
   try {
     const d = await loadRealm();
+    lastData = d;
     renderStats(d);
     renderLeaderboard(d);
     renderInsights(d);
@@ -178,4 +205,6 @@ async function refresh() {
 }
 
 $("btn-refresh").addEventListener("click", refresh);
+$("btn-ai-insight").addEventListener("click", () => askAI("insight"));
+$("btn-ai-question").addEventListener("click", () => askAI("question"));
 refresh();

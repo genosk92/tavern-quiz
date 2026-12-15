@@ -10,17 +10,20 @@ paling lambat 21 Des 2026 14:59 WIB.
 - [x] Baca data realm via RPC publik: `QuestionCount`, `GetActiveID`,
   `Leaderboard`, `GetQuestion` per soal — kartu statistik, tabel
   leaderboard, bank soal, insight deterministik lokal.
-- [ ] Lapisan AI Fireworks Nexus Auto: ringkasan bahasa alami dari data
-  leaderboard/bank soal + generator usulan soal hewan baru (ditinjau manual
-  sebelum `AddQuestion`). Menunggu kupon 7 hari gratis Nexus; signup wajib
-  memakai email terdaftar yang sama. API key hanya di server-side/local
-  env, tidak pernah di repo publik.
+- [x] Lapisan AI Fireworks Nexus Auto (15 Des): panel di dashboard +
+  proxy lokal `ai-server.mjs` — ringkasan bahasa alami dari data
+  leaderboard/bank soal + usulan soal hewan baru (ditinjau manual sebelum
+  `AddQuestion`). Teruji dengan mock upstream + fallback 503 tanpa key.
+  Tinggal aktivasi Nexus Pass (email 15 Des 08:37 WIB, wajib email
+  terdaftar yang sama) lalu isi env di bawah. API key hanya di
+  server-side/local env, tidak pernah di repo publik.
 - [ ] Polish, video demo singkat, submit (target jauh sebelum 21 Des).
 
 ## Menjalankan
 
-Statis, tanpa build step: buka `index.html` di browser, atau sajikan
-folder ini dengan static server apa pun. Data diambil langsung dari
+Dengan AI: `FIREWORKS_API_KEY=... FIREWORKS_MODEL=<model Nexus Auto> node ai-server.mjs`,
+lalu buka http://localhost:8787. Tanpa AI: buka `index.html` di browser,
+atau sajikan folder ini dengan static server apa pun. Data diambil langsung dari
 `https://rpc.onyx.testnets.gno.land:443` (abci_query `vm/qeval_json` +
 `vm/qobject_json`), format yang sama dengan frontend kuis. Tidak ada
 wallet/transaksi; field jawaban benar tidak dibaca maupun ditampilkan.
